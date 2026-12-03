@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CITT Holiday Window</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Holiday Window</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#092c2b;color:#fff3d9;font:16px/1.5 "Trebuchet MS",Arial,sans-serif}main{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 72% 36%,#2f5750 0,#103937 38%,#082a2a 78%)}#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 5vw}header{border-bottom:1px solid #e5d3a52a}.brand{font:italic bold 23px Georgia}.brand i{color:#f7ce84;margin-right:9px}.controls{display:flex;gap:8px;flex-wrap:wrap}button,select{font:inherit;color:inherit;background:#133c39;border:1px solid #98aaa27d;border-radius:8px;padding:8px 14px;cursor:pointer}button:hover,select:hover{background:#275950}button:focus-visible,select:focus-visible{outline:3px solid #ffe393;outline-offset:3px}button:disabled{opacity:.65;cursor:wait}section{padding:clamp(55px,9vh,120px) 0 90px 7vw;width:47%;min-height:calc(100svh - 149px)}h1{font:normal clamp(55px,6.7vw,132px)/.96 Georgia,serif;letter-spacing:-.055em;margin:16px 0 25px}h1 em{color:#f1cc8c}p{max-width:32em}.lead{font-size:clamp(17px,1.4vw,23px)}.rule{color:#e4b874;letter-spacing:.14em;font-size:13px;font-weight:bold;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 14px}.primary{background:#f3d79f;color:#143936;border-color:#f3d79f;font-weight:bold}.primary:hover{background:#ffe8bc}#feedback{font-weight:bold;color:#ffe0a2;font-size:clamp(18px,1.7vw,30px);min-height:1.6em}footer{position:relative;border-top:1px solid #e5d3a52a;background:#092c2bea;font-size:13px;color:#dfdfcf}.dot{color:#edc886}.live{color:#9be9b1}dialog{width:min(430px,93vw);border:1px solid #b09e76;border-radius:16px;background:#133a38;color:#fff3d9;padding:28px}dialog::backdrop{background:#031918bd}dialog h2{font:34px Georgia;margin:0 0 12px}dialog label,dialog select{display:block;width:100%;margin:8px 0}dialog p{font-size:14px}video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}small{color:#d2dace}body.running #demo{display:none}
 @media(max-width:700px){header,footer{padding:14px 5vw;flex-wrap:wrap}.brand{font-size:20px}.controls button{font-size:13px;padding:6px 9px}section{padding:26px 6vw 12px;width:100%;min-height:0}h1{font-size:52px;margin:8px 0}h1 br{display:none}.lead{margin:12px 0}.actions{margin:10px 0}#feedback{margin:8px 0}main{padding-bottom:0}footer{margin-top:380px}.rule{font-size:11px}}
@@ -19,18 +19,20 @@ h1{font-size:clamp(42px,4.2vw,85px);margin:0 0 13px;line-height:1.04}
 .running #start{background:#943e39;color:white;border-color:#efb8a7}
 .running #start:hover{background:#83342f}
 @media(max-width:700px){#start{width:min(100%,440px)}}
-</style><main><canvas id="scene" aria-label="Snowy evergreen decorated with glass ornaments and a blue cartoon hawk"></canvas><header><span class="brand"><i>✧</i>CITT Holiday Window</span><div class="controls"><button id="sound" aria-pressed="true">Sound on</button><button id="settings">Display settings</button><button id="full">Full screen</button></div></header>
-<section><h1>Happy Holidays<br> <em>from CITT!</em></h1>
+#dedication{overflow-wrap:anywhere}#greeting{width:100%;box-sizing:border-box;border:1px solid #98aaa2;border-radius:8px;padding:8px 12px;font:inherit;color:inherit;background:#133c39}#panel{max-height:90svh;overflow:auto}#greetingHelp{display:block;margin:4px 0 14px}
+</style><main><canvas id="scene" aria-label="Snowy evergreen decorated with glass ornaments and a blue cartoon hawk"></canvas><header><span class="brand"><i>✧</i>Holiday Window</span><div class="controls"><button id="sound" aria-pressed="true">Sound on</button><button id="settings">Display settings</button><button id="full">Full screen</button></div></header>
+<section><h1>Happy Holidays<br> <em id="dedication">from CITT!</em></h1>
 <p class="lead">Step into the picture. Keep your face and hand in view.</p>
 <button id="start" class="primary" aria-controls="mirror">Start webcam</button>
 <div id="mirror" aria-label="Mirrored webcam preview"><span id="standby">Webcam preview<br><small>Camera is off</small></span><video id="video" muted playsinline aria-label="Your mirrored webcam image"></video><canvas id="glitter" aria-hidden="true"></canvas></div>
-<ul class="guide"><li><b>Wave hello.</b> Move an open hand side to side. The hawk waves back as Christmas fireworks bloom.</li>
-<li><b>Smile at the hawk.</b> Watch its beak open into a grin.</li>
+<ul class="guide"><li><b>Wave hello.</b> Move an open hand side to side. Your tree topper waves back as Christmas fireworks bloom.</li>
+<li><b>Smile at the tree topper.</b> Watch for a smile back.</li>
 <li><b>Draw Christmas lights.</b> Point your index finger up, curl your other fingers, and trace a glowing string of bulbs in the air.</li>
 <li><b>Make it snow.</b> Hold up a peace sign ✌ with either hand for half a second.</li>
 <li id="pose"><b id="poseTitle"></b> <span id="instruction"></span></li></ul><div class="actions"><button id="demo">Try a preview</button></div><p id="feedback" role="status"></p></section>
-<footer><span id="status"><span class="dot">●</span> &nbsp;Camera off</span><span id="count">0 photo ornaments</span><span>Photos stay on this display for 10 minutes.</span></footer></main>
-<dialog id="panel"><h2>Display settings</h2><label for="mode">Photo ornaments</label><select id="mode"><option value="pose">Pose for a photo</option><option value="auto">Automatic passerby photos</option><option value="off">Gestures only</option></select><p>One person at a time. The tree holds the latest eight photos. Photos disappear when the page closes or the camera stops.</p><button id="clear">Clear ornaments</button> <button id="close">Done</button></dialog>
+<footer><span id="status"><span class="dot">●</span> &nbsp;Camera off</span><span id="count">0 photo ornaments</span><span id="retentionNotice">Photos stay on this display for up to 4 hours.</span></footer></main>
+<dialog id="panel"><h2>Display settings</h2><label for="greeting">Greeting line (up to 40 characters)</label><input id="greeting" type="text" maxlength="40" value="from CITT!" placeholder="from CITT!" aria-describedby="greetingHelp"><small id="greetingHelp">For example, “from the Library!” or “to Maya!”</small>
+<label for="avatar">Tree topper</label><select id="avatar"><option value="hawk">Blue hawk</option><option value="santa">Santa</option><option value="reindeer">Reindeer</option><option value="snowman">Snowman</option></select><label for="mode">Photo ornaments</label><select id="mode"><option value="pose">Pose for a photo</option><option value="auto">Automatic passerby photos</option><option value="off">Gestures only</option></select><label for="retention">Keep photo ornaments for</label><select id="retention" aria-describedby="retentionHelp"><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240" selected>4 hours</option><option value="480">8 hours</option></select><p id="retentionHelp">Applies to current and future ornaments, measured from when each photo was taken.</p><p>One person at a time. The tree holds the latest eight photos. Photos disappear when the page closes or the camera stops.</p><button id="clear">Clear ornaments</button> <button id="close">Done</button></dialog>
 <script>
 'use strict';
 const el=id=>document.getElementById(id), c=el('scene'), g=c.getContext('2d'), video=el('video'), mode=el('mode');
@@ -53,13 +55,38 @@ function feather(shape,fill){
   const outline=artwork.get(shape);
   g.fillStyle=fill;g.fill(outline);g.strokeStyle=navy;g.lineWidth=1.8;g.lineJoin='round';g.stroke(outline);
 }
+const avatars={hawk:'the hawk',santa:'Santa',reindeer:'the reindeer',snowman:'the snowman'};
+const greetingField=el('greeting'), avatarField=el('avatar');
+let selectedAvatar='hawk';
+function refreshPersonalization(){
+  const line=greetingField.value.trim().slice(0,40)||'from CITT!';
+  el('dedication').textContent=line;
+  selectedAvatar=Object.hasOwn(avatars,avatarField.value)?avatarField.value:'hawk';
+  c.setAttribute('aria-label','Snowy evergreen decorated with ornaments and '+avatars[selectedAvatar]);
+}
+greetingField.value='from CITT!';avatarField.value='hawk';
+try{
+  const saved=JSON.parse(localStorage.getItem('holiday-window.personalization')||'{}');
+  if(typeof saved.greeting==='string')greetingField.value=saved.greeting.slice(0,40);
+  if(Object.hasOwn(avatars,saved.avatar))avatarField.value=saved.avatar;
+}catch{}
+refreshPersonalization();
+function savePersonalization(){
+  refreshPersonalization();
+  try{localStorage.setItem('holiday-window.personalization',JSON.stringify({greeting:greetingField.value,avatar:selectedAvatar}))}catch{}
+}
+greetingField.oninput=savePersonalization;avatarField.onchange=savePersonalization;
+function avatarName(){const name=avatars[selectedAvatar];return name.charAt(0).toUpperCase()+name.slice(1)}
 let grin=0, lift=0, lastHawkTime=0;
-function drawHawk(t){
+function drawAvatar(t){
   const blend=1-Math.exp(-Math.min(120,Math.max(0,t-lastHawkTime))/90);
   lastHawkTime=t;
   grin+=((t<smileUntil?1:0)-grin)*blend;
   lift+=((t<waveUntil?1:0)-lift)*blend;
   g.save();g.translate(0,78);g.scale(1.25,1.25);
+  if(selectedAvatar!=='hawk'){
+    drawHolidayCharacter(t);g.restore();return;
+  }
   // Tail, feet and folded wing sit behind the blue jacket.
   feather('M10 14 Q31 21 40 17 Q35 29 22 28 Q28 34 32 32 Q17 40 8 29Z',ivory);
   for(const x of [-9,10]){
@@ -88,6 +115,51 @@ function drawHawk(t){
   line(20,-48,24,-37,gold,1.8);ellipse(24,-35,2.4,4,gold);
   if(grin>.55){spark(-36,-27,4,'#ffdd90');spark(37,-32,5,'#ffd59c')}
   g.restore();
+}
+function drawHolidayCharacter(t){
+  const santa=selectedAvatar==='santa', deer=selectedAvatar==='reindeer';
+  const coat=santa?'#c93c42':deer?'#ad744a':'#f0f5ee';
+  const sleeve=deer?'#865334':santa?coat:'#77513a';
+  const hand=santa?'#29604e':deer?'#493323':sleeve;
+  for(const side of [-1,1]){
+    g.save();g.translate(side*15,1);g.scale(-side,1);
+    if(side===-1)g.rotate(lift*(1.55+.4*Math.sin(t/155)));
+    line(0,0,-17,10,sleeve,santa?9:deer?7:3);
+    if(!santa&&!deer){line(-17,10,-24,8,hand,2);line(-17,10,-20,15,hand,2)}
+    else ellipse(-18,10,4.7,4.8,hand);
+    g.restore();
+  }
+  ellipse(0,13,20,21,coat);
+  if(santa){
+    line(-17,16,17,16,navy,4);ellipse(0,16,4,3,gold);
+  }else if(deer){ellipse(0,17,10,14,'#e9c798')}
+  else{for(const y of [7,15,23])ellipse(0,y,2,2,navy)}
+  if(deer){
+    for(const side of [-1,1]){
+      g.save();g.scale(side,1);line(10,-29,19,-50,'#b89369',3.8);
+      line(15,-40,24,-42,'#b89369',3);line(18,-47,13,-52,'#b89369',3);
+      ellipse(17,-28,9,4,coat,-.55);g.restore();
+    }
+  }
+  ellipse(0,-18,19,19,santa?'#f4bf99':coat);
+  if(santa){
+    ellipse(0,-8,17,13,ivory);
+    feather('M-19 -31 Q-14 -53 2 -52 Q17 -51 23 -39 Q13 -43 8 -40 L15 -32Z','#cb4145');
+    line(-15,-31,14,-32,ivory,6);ellipse(23,-38,4,4,ivory);
+  }else if(deer){ellipse(0,-12,13,9,'#e9c798');ellipse(0,-16,4.8,3.5,'#d94341')}
+  else{
+    path([[-12,-34],[-13,-51],[10,-51],[12,-34]],navy);line(-13,-37,12,-37,'#bb4246',3);
+    line(-18,-34,18,-34,navy,4);path([[-2,-19],[13,-16],[-2,-14]],'#df8b37');
+    line(-12,-1,11,0,'#b63d40',6);line(9,0,14,10,'#b63d40',5);
+  }
+  for(const x of [-7,7]){
+    if(grin>.45){g.beginPath();g.moveTo(x-3,-23);g.quadraticCurveTo(x,-27,x+3,-23);g.strokeStyle=navy;g.lineWidth=1.8;g.stroke()}
+    else ellipse(x,-23,1.9,2.3,navy);
+  }
+  const width=3+5*grin;
+  g.beginPath();g.moveTo(-width,-10);g.quadraticCurveTo(0,-8+9*grin,width,-10);
+  if(grin>.4){g.closePath();g.fillStyle='#753846';g.fill()}
+  else{g.strokeStyle=navy;g.lineWidth=1.5;g.stroke()}
 }
 const overlay=el('glitter'), ink=overlay.getContext('2d');
 let dust=[], lastTip=null, lastPalm=null, demoDrawUntil=0, demoWaveUntil=0;
@@ -275,11 +347,30 @@ const steady=matchMedia('(prefers-reduced-motion: reduce)').matches;
 for(let j=0;j<4;j++){let y=153+j*73,w=26+j*37;g.beginPath();g.moveTo(-w,y);g.quadraticCurveTo(0,y+55,w,y+12);g.strokeStyle='#c79e60';g.lineWidth=1.7;g.stroke();for(let k=0;k<=12;k++){let f=k/12,x=(2*f-1)*w,yy=y+110*f*(1-f)+12*f*f;const chase=steady?1:.65+.35*Math.sin(t/270-j*.9-k*.44);
 const power=intensity*chase;
 holidayBulb(g,x,yy,2.4+2.5*power,power>.08?holidayColors[(j+k)%4]:'#e9c880')}}
-slots.forEach(([x,y],i)=>{let p=photos[i],r=p?21:10+(i%3)*1.4;line(x,y-r-12,x,y-r,'#d5bd85',1);g.fillStyle='#d0ac68';g.fillRect(x-4,y-r-3,8,5);let grad=g.createRadialGradient(x-r*.4,y-r*.5,1,x,y,r);let pal=i%3===0?['#ffb19c','#bd5149','#692e31']:i%3===1?['#ffebad','#daa755','#886431']:['#e2ece1','#9db7a5','#597e70'];pal.forEach((s,k)=>grad.addColorStop(k/2,s));ellipse(x,y,r,r,grad);if(p){g.save();g.beginPath();g.arc(x,y,r-2,0,7);g.clip();g.drawImage(p.img,x-r,y-r,2*r,2*r);g.restore()}else{spark(x,y,5,'#fff1c6');ellipse(x-r*.42,y-r*.48,1.5,2.6,'#fff4d8')}});drawHawk(t);g.restore();
+slots.forEach(([x,y],i)=>{let p=photos[i],r=p?21:10+(i%3)*1.4;line(x,y-r-12,x,y-r,'#d5bd85',1);g.fillStyle='#d0ac68';g.fillRect(x-4,y-r-3,8,5);let grad=g.createRadialGradient(x-r*.4,y-r*.5,1,x,y,r);let pal=i%3===0?['#ffb19c','#bd5149','#692e31']:i%3===1?['#ffebad','#daa755','#886431']:['#e2ece1','#9db7a5','#597e70'];pal.forEach((s,k)=>grad.addColorStop(k/2,s));ellipse(x,y,r,r,grad);if(p){g.save();g.beginPath();g.arc(x,y,r-2,0,7);g.clip();g.drawImage(p.img,x-r,y-r,2*r,2*r);g.restore()}else{spark(x,y,5,'#fff1c6');ellipse(x-r*.42,y-r*.48,1.5,2.6,'#fff4d8')}});drawAvatar(t);g.restore();
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;snow.forEach(([x,y,r])=>ellipse(((x*W+(reduced?0:8*Math.sin(t/4200+x*40)))+W)%W,(y*H+(reduced?0:t*(.005+.012*r)))%H,.6+r*1.2,.6+r*1.2,'#e9f0df92'));drawFlurry(t,reduced)}
 function message(s,d=2800){el('feedback').textContent=s;msgUntil=performance.now()+d}
 function count(){el('count').textContent=photos.length+' photo ornament'+(photos.length===1?'':'s')}
-function animate(t){if(t-(animate.last||-100)>32){animate.last=t;let old=photos.length;photos=photos.filter(p=>Date.now()-p.at<600000);if(old!==photos.length)count();if(t>msgUntil&&el('feedback').textContent)el('feedback').textContent='';scene(t);drawDust(t)}requestAnimationFrame(animate)}requestAnimationFrame(animate);
+const retention=el('retention'), retentionKey='citt-holiday-window.retentionMinutes';
+try{
+  const saved=localStorage.getItem(retentionKey);
+  if(Array.from(retention.options).some(option=>option.value===saved))retention.value=saved;
+}catch{}
+let retentionMs;
+function expirePhotos(now){
+  while(photos.length && now-photos[0].at>=retentionMs){photos.shift();count()}
+}
+function applyRetention(){
+  retentionMs=Number(retention.value)*60000;
+  el('retentionNotice').textContent='Photos stay on this display for up to '+retention.selectedOptions[0].textContent+'.';
+  expirePhotos(Date.now());
+}
+applyRetention();
+retention.onchange=()=>{
+  applyRetention();
+  try{localStorage.setItem(retentionKey,retention.value)}catch{}
+};
+function animate(t){if(t-(animate.last||-100)>32){animate.last=t;expirePhotos(Date.now());if(t>msgUntil&&el('feedback').textContent)el('feedback').textContent='';scene(t);drawDust(t)}requestAnimationFrame(animate)}requestAnimationFrame(animate);
 function instructions(){
   el('poseTitle').textContent=mode.value==='auto'?'Automatic photo ornaments.':mode.value==='off'?'Photos are off.':'Pose for an ornament.';
   el('instruction').textContent={pose:'Stand alone and hold an open palm still for three seconds. For another ornament, lower your hand for one second, then pose again.',auto:'Stand alone in view for three seconds. For another ornament, step fully out of view for two seconds, then return.',off:'Try waving, smiling, or drawing instead.'}[mode.value];
@@ -291,11 +382,11 @@ instructions();mode.onchange=()=>{instructions();message('Photo setting updated.
 el('settings').onclick=()=>el('panel').showModal();el('close').onclick=()=>el('panel').close();el('clear').onclick=()=>{photos=[];resetVisit();count();message('Tree cleared.');el('panel').close()};
 el('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{message('Use your browser’s full-screen control.')}};document.onfullscreenchange=()=>el('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen';
 function hang(img){jingle("photo");litUntil=performance.now()+3000;if(photos.length===8)photos.shift();photos.push({img,at:Date.now()});count()}
-el('demo').onclick=()=>{unlockSound();let t=performance.now();switch(preview++%5){case 0:jingle("wave");demoWaveUntil=waveUntil=t+2700;message('Hello! The hawk waves back as Christmas fireworks bloom.');break;case 1:jingle("smile");smileUntil=t+2700;message('The hawk smiles back!');break;case 2:jingle("draw");demoDrawUntil=t+2600;message('Trace a shape with one finger.');break;case 3:let sample=document.createElement('canvas');sample.width=sample.height=144;let b=sample.getContext('2d');b.fillStyle='#9c4844';b.fillRect(0,0,144,144);b.fillStyle='#ffe8bf';b.textAlign='center';b.font='74px Georgia';b.fillText('❄',72,98);hang(sample);message('A sample ornament joined the tree.');break;case 4:snowfall(t)}};
+el('demo').onclick=()=>{unlockSound();let t=performance.now();switch(preview++%5){case 0:jingle("wave");demoWaveUntil=waveUntil=t+2700;message(avatarName()+' waves back as Christmas fireworks bloom!');break;case 1:jingle("smile");smileUntil=t+2700;message(avatarName()+' smiles back!');break;case 2:jingle("draw");demoDrawUntil=t+2600;message('Trace a shape with one finger.');break;case 3:let sample=document.createElement('canvas');sample.width=sample.height=144;let b=sample.getContext('2d');b.fillStyle='#9c4844';b.fillRect(0,0,144,144);b.fillStyle='#ffe8bf';b.textAlign='center';b.font='74px Georgia';b.fillText('❄',72,98);hang(sample);message('A sample ornament joined the tree.');break;case 4:snowfall(t)}};
 function snapshot(box){let w=video.videoWidth,h=video.videoHeight,s=Math.min(w,h,1.5*Math.max(box.w*w,box.h*h)),x=Math.max(0,Math.min(w-s,box.x*w-s/2)),y=Math.max(0,Math.min(h-s,box.y*h-s/2));let pic=document.createElement('canvas');pic.width=pic.height=144;let b=pic.getContext('2d');b.translate(144,0);b.scale(-1,1);b.drawImage(video,x,y,s,s,0,0,144,144);hang(pic)}
 function bounds(points){let xs=points.map(p=>p.x),ys=points.map(p=>p.y),l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys);return {x:(l+r)/2,y:(u+b)/2,w:r-l,h:b-u}}
 function interpret(f,h,t){hatFaces=f.faceLandmarks;if(checkPeace(h.landmarks,t)){since=0;posePalm=null;trail=[];lastPalm=null;lastTip=null;return}trackPoint(h.landmarks,t);let faces=f.faceLandmarks,box=faces.length===1?bounds(faces[0]):null, palm=h.landmarks.find(p=>[8,12,16,20].every(i=>p[i].y<p[i-2].y-.006));if(palm){trail.push({x:palm[0].x,t});trail=trail.filter(s=>t-s.t<1100);if(t-lastWave>1900&&trail.length>=4){let xs=trail.map(s=>s.x),first=xs[0],last=xs.at(-1);if(xs.some(x=>(x-first>.045&&x-last>.045)||(first-x>.045&&last-x>.045))){lastWave=t;jingle("wave");waveUntil=t+2100;message('Hello to you, too!');trail=[]}}}else trail=[];
-if(f.faceBlendshapes?.some(s=>s.categories.filter(c=>c.categoryName.startsWith('mouthSmile')).reduce((a,c)=>a+c.score,0)>.78)){if(t>smileUntil){jingle('smile');if(t>waveUntil)message('The hawk smiles back!')}smileUntil=t+950}
+if(f.faceBlendshapes?.some(s=>s.categories.filter(c=>c.categoryName.startsWith('mouthSmile')).reduce((a,c)=>a+c.score,0)>.78)){if(t>smileUntil){jingle('smile');if(t>waveUntil)message(avatarName()+' smiles back!')}smileUntil=t+950}
 if(!box){since=0;if(t-lastSeen>1400)resetVisit();return}if(anchor&&Math.hypot(anchor.x-box.x,anchor.y-box.y)>.16){since=0}anchor=box;lastSeen=t;
 if(mode.value==='pose'&&taken){
   if(palm)releasedAt=null;
