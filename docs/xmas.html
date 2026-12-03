@@ -134,6 +134,32 @@ function paintDust(ctx,t,x0,y0,w,h,multiplier){
   }
   ctx.restore();
 }
+let hatFaces=[];
+const hatCrown=new Path2D('M-.51 .035 C-.46 -.25 -.37 -.61 -.14 -.73 C.04 -.83 .32 -.70 .46 -.53 Q.58 -.41 .66 -.25 L.54 -.20 Q.40 -.31 .27 -.35 Q.39 -.18 .50 .035 Z');
+const hatFold=new Path2D('M.27 -.35 Q.17 -.50 .11 -.54 Q.26 -.52 .39 -.35 L.54 -.20 Q.39 -.31 .27 -.35Z');
+const hatTrim=new Path2D('M-.53 -.055 Q-.28 -.12 .02 -.095 Q.33 -.08 .50 -.04 Q.57 .025 .49 .105 Q.19 .045 -.04 .05 Q-.34 .04 -.51 .09 Q-.58 .04 -.53 -.055Z');
+function drawHats(ctx,left,top,width,height){
+  if(!hatFaces.length)return;
+  ctx.save();ctx.beginPath();ctx.rect(left,top,width,height);ctx.clip();
+  for(const face of hatFaces){
+    const brow=face[10],a=face[234],b=face[454];
+    if(!brow||!a||!b)continue;
+    // Mirrored temple positions give the brim its size and head tilt.
+    const dx=(a.x-b.x)*width,dy=(b.y-a.y)*height;
+    const span=Math.hypot(dx,dy)*1.16;
+    if(span<2)continue;
+    const tilt=Math.atan2(dx<0?-dy:dy,Math.abs(dx));
+    ctx.save();ctx.translate(left+(1-brow.x)*width,top+brow.y*height);
+    ctx.rotate(tilt);ctx.scale(span,span);
+    ctx.fillStyle='#cf343e';ctx.fill(hatCrown);
+    ctx.fillStyle='#9e2838';ctx.fill(hatFold);
+    ctx.fillStyle='#fff5df';ctx.strokeStyle='#b6a799';ctx.lineWidth=.012;
+    ctx.fill(hatTrim);ctx.stroke(hatTrim);
+    ctx.beginPath();ctx.arc(.61,-.22,.105,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
 function drawDust(t){
   if(t<demoWaveUntil)addTip(.5+.3*Math.sin(t/200),.48+.08*Math.cos(t/170),t,'wave');
   else if(t<demoDrawUntil){const a=(t-demoDrawUntil)/390;addTip(.5+.23*Math.cos(a),.53+.27*Math.sin(2*a),t)}
@@ -144,6 +170,7 @@ function drawDust(t){
   if(overlay.width!==Math.round(w*d)||overlay.height!==Math.round(h*d)){overlay.width=Math.round(w*d);overlay.height=Math.round(h*d)}
   ink.setTransform(d,0,0,d,0,0);ink.clearRect(0,0,w,h);
   const ratio=video.videoWidth/video.videoHeight||4/3, vw=Math.min(w,h*ratio),vh=vw/ratio;
+  drawHats(ink,(w-vw)/2,(h-vh)/2,vw,vh);
   paintDust(ink,t,(w-vw)/2,(h-vh)/2,vw,vh,1);
   // Echo the mirrored trail at tree scale for people watching from the hallway.
   paintDust(g,t,X-185*scale,Y+120*scale,370*scale,300*scale,Math.max(.8,scale));
@@ -267,7 +294,7 @@ function hang(img){jingle("photo");litUntil=performance.now()+3000;if(photos.len
 el('demo').onclick=()=>{unlockSound();let t=performance.now();switch(preview++%5){case 0:jingle("wave");demoWaveUntil=waveUntil=t+2700;message('Hello! The hawk waves back as Christmas fireworks bloom.');break;case 1:jingle("smile");smileUntil=t+2700;message('The hawk smiles back!');break;case 2:jingle("draw");demoDrawUntil=t+2600;message('Trace a shape with one finger.');break;case 3:let sample=document.createElement('canvas');sample.width=sample.height=144;let b=sample.getContext('2d');b.fillStyle='#9c4844';b.fillRect(0,0,144,144);b.fillStyle='#ffe8bf';b.textAlign='center';b.font='74px Georgia';b.fillText('❄',72,98);hang(sample);message('A sample ornament joined the tree.');break;case 4:snowfall(t)}};
 function snapshot(box){let w=video.videoWidth,h=video.videoHeight,s=Math.min(w,h,1.5*Math.max(box.w*w,box.h*h)),x=Math.max(0,Math.min(w-s,box.x*w-s/2)),y=Math.max(0,Math.min(h-s,box.y*h-s/2));let pic=document.createElement('canvas');pic.width=pic.height=144;let b=pic.getContext('2d');b.translate(144,0);b.scale(-1,1);b.drawImage(video,x,y,s,s,0,0,144,144);hang(pic)}
 function bounds(points){let xs=points.map(p=>p.x),ys=points.map(p=>p.y),l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys);return {x:(l+r)/2,y:(u+b)/2,w:r-l,h:b-u}}
-function interpret(f,h,t){if(checkPeace(h.landmarks,t)){since=0;posePalm=null;trail=[];lastPalm=null;lastTip=null;return}trackPoint(h.landmarks,t);let faces=f.faceLandmarks,box=faces.length===1?bounds(faces[0]):null, palm=h.landmarks.find(p=>[8,12,16,20].every(i=>p[i].y<p[i-2].y-.006));if(palm){trail.push({x:palm[0].x,t});trail=trail.filter(s=>t-s.t<1100);if(t-lastWave>1900&&trail.length>=4){let xs=trail.map(s=>s.x),first=xs[0],last=xs.at(-1);if(xs.some(x=>(x-first>.045&&x-last>.045)||(first-x>.045&&last-x>.045))){lastWave=t;jingle("wave");waveUntil=t+2100;message('Hello to you, too!');trail=[]}}}else trail=[];
+function interpret(f,h,t){hatFaces=f.faceLandmarks;if(checkPeace(h.landmarks,t)){since=0;posePalm=null;trail=[];lastPalm=null;lastTip=null;return}trackPoint(h.landmarks,t);let faces=f.faceLandmarks,box=faces.length===1?bounds(faces[0]):null, palm=h.landmarks.find(p=>[8,12,16,20].every(i=>p[i].y<p[i-2].y-.006));if(palm){trail.push({x:palm[0].x,t});trail=trail.filter(s=>t-s.t<1100);if(t-lastWave>1900&&trail.length>=4){let xs=trail.map(s=>s.x),first=xs[0],last=xs.at(-1);if(xs.some(x=>(x-first>.045&&x-last>.045)||(first-x>.045&&last-x>.045))){lastWave=t;jingle("wave");waveUntil=t+2100;message('Hello to you, too!');trail=[]}}}else trail=[];
 if(f.faceBlendshapes?.some(s=>s.categories.filter(c=>c.categoryName.startsWith('mouthSmile')).reduce((a,c)=>a+c.score,0)>.78)){if(t>smileUntil){jingle('smile');if(t>waveUntil)message('The hawk smiles back!')}smileUntil=t+950}
 if(!box){since=0;if(t-lastSeen>1400)resetVisit();return}if(anchor&&Math.hypot(anchor.x-box.x,anchor.y-box.y)>.16){since=0}anchor=box;lastSeen=t;
 if(mode.value==='pose'&&taken){
@@ -284,7 +311,7 @@ if(mode.value==='pose'&&palm){
 if(mode.value==='off'||taken||(!palm&&mode.value==='pose')){since=0;return}if(!since)since=t;let left=3-Math.floor((t-since)/1000);if(left>0)message('Photo in '+left+'…',350);else{snapshot(box);taken=true;message(mode.value==='pose'?'Photo added! Lower your hand, then pose again.':'Photo added! Step out and return for another.',3500)}}
 const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3',models='https://storage.googleapis.com/mediapipe-models/';
 function status(s){el('status').textContent=s}
-function stop(){stormUntil=0;peaceSince=null;peaceSeen=-Infinity;peaceUsed=false;lastDraw=-Infinity;litUntil=0;lastPalm=null;demoWaveUntil=0;waveUntil=smileUntil=0;dust=[];lastTip=null;demoDrawUntil=0;seq++;active=false;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;face?.close();hand?.close();face=hand=null;photos=[];count();resetVisit();document.body.classList.remove('running');el('start').disabled=false;el('start').textContent='Start webcam';status('●  Camera off')}
+function stop(){hatFaces=[];stormUntil=0;peaceSince=null;peaceSeen=-Infinity;peaceUsed=false;lastDraw=-Infinity;litUntil=0;lastPalm=null;demoWaveUntil=0;waveUntil=smileUntil=0;dust=[];lastTip=null;demoDrawUntil=0;seq++;active=false;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;face?.close();hand?.close();face=hand=null;photos=[];count();resetVisit();document.body.classList.remove('running');el('start').disabled=false;el('start').textContent='Start webcam';status('●  Camera off')}
 async function start(){if(active){stop();message('Camera stopped. Photos cleared.');return}unlockSound();let token=++seq;el('start').disabled=true;el('start').textContent='Starting webcam…';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Open this file directly or use an HTTPS page.');status('Requesting webcam…');let camera=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});if(token!==seq){camera.getTracks().forEach(t=>t.stop());return}stream=camera;video.srcObject=stream;await video.play();status('Loading gesture models…');let {FilesetResolver,FaceLandmarker,HandLandmarker}=await import(base);let fs=await FilesetResolver.forVisionTasks(base+'/wasm');
 async function make(Type,name,opts){return Type.createFromOptions(fs,{baseOptions:{modelAssetPath:models+name+'/'+name+'/float16/1/'+name+'.task'},runningMode:'VIDEO',...opts})}
 let a=await make(FaceLandmarker,'face_landmarker',{numFaces:2,outputFaceBlendshapes:true});if(token!==seq){a.close();return}face=a;let b=await make(HandLandmarker,'hand_landmarker',{numHands:2});if(token!==seq){b.close();return}hand=b;photos=[];count();active=true;document.body.classList.add('running');el('start').disabled=false;el('start').textContent='Stop webcam';status('●  Camera live');stream.getVideoTracks()[0].onended=()=>{if(token===seq){stop();message('Camera disconnected. Reconnect it and start again.',8000)}};let prev=-1;function tick(){if(token!==seq)return;try{if(video.readyState>=2&&prev!==video.currentTime){prev=video.currentTime;let t=performance.now();interpret(face.detectForVideo(video,t),hand.detectForVideo(video,t),t)}}catch{stop();message('Tracking stopped. Start the webcam to retry.',8000);return}setTimeout(tick,90)}tick()}catch(e){if(token!==seq)return;stop();message(({NotAllowedError:'Allow camera access in your browser and try again.',NotFoundError:'Connect a webcam, or try the preview.',NotReadableError:'Close other apps using the webcam and retry.'})[e.name]||'Could not start tracking. Check your internet connection and camera access, then retry.',12000)}}
