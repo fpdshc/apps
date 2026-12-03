@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CITT Holiday Window</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#092c2b;color:#fff3d9;font:16px/1.5 "Trebuchet MS",Arial,sans-serif}main{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 72% 36%,#2f5750 0,#103937 38%,#082a2a 78%)}#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 5vw}header{border-bottom:1px solid #e5d3a52a}.brand{font:italic bold 23px Georgia}.brand i{color:#f7ce84;margin-right:9px}.controls{display:flex;gap:8px;flex-wrap:wrap}button,select{font:inherit;color:inherit;background:#133c39;border:1px solid #98aaa27d;border-radius:8px;padding:8px 14px;cursor:pointer}button:hover,select:hover{background:#275950}button:focus-visible,select:focus-visible{outline:3px solid #ffe393;outline-offset:3px}button:disabled{opacity:.65;cursor:wait}section{padding:clamp(55px,9vh,120px) 0 90px 7vw;width:47%;min-height:calc(100svh - 149px)}h1{font:normal clamp(55px,6.7vw,132px)/.96 Georgia,serif;letter-spacing:-.055em;margin:16px 0 25px}h1 em{color:#f1cc8c}p{max-width:32em}.lead{font-size:clamp(17px,1.4vw,23px)}.rule{color:#e4b874;letter-spacing:.14em;font-size:13px;font-weight:bold;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 14px}.primary{background:#f3d79f;color:#143936;border-color:#f3d79f;font-weight:bold}.primary:hover{background:#ffe8bc}#feedback{font-weight:bold;color:#ffe0a2;font-size:clamp(18px,1.7vw,30px);min-height:1.6em}footer{position:relative;border-top:1px solid #e5d3a52a;background:#092c2bea;font-size:13px;color:#dfdfcf}.dot{color:#edc886}.live{color:#9be9b1}dialog{width:min(430px,93vw);border:1px solid #b09e76;border-radius:16px;background:#133a38;color:#fff3d9;padding:28px}dialog::backdrop{background:#031918bd}dialog h2{font:34px Georgia;margin:0 0 12px}dialog label,dialog select{display:block;width:100%;margin:8px 0}dialog p{font-size:14px}video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}small{color:#d2dace}body.running #demo{display:none}
+@media(max-width:700px){header,footer{padding:14px 5vw;flex-wrap:wrap}.brand{font-size:20px}.controls button{font-size:13px;padding:6px 9px}section{padding:26px 6vw 12px;width:100%;min-height:0}h1{font-size:52px;margin:8px 0}h1 br{display:none}.lead{margin:12px 0}.actions{margin:10px 0}#feedback{margin:8px 0}main{padding-bottom:0}footer{margin-top:380px}.rule{font-size:11px}}
+
+section{padding:clamp(15px,2.4vh,32px) 0 30px 5vw;width:51%}
+h1{font-size:clamp(42px,4.2vw,85px);margin:0 0 13px;line-height:1.04}
+#mirror{width:min(100%,470px,55vh);aspect-ratio:2/1;position:relative;border:2px solid #d6b87a;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse,#204f48,#102f30);display:grid;place-items:center}
+#mirror video,#glitter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mirror video{opacity:0;object-fit:contain;transform:scaleX(-1);background:#102f30}
+.running #mirror video{opacity:1}.running #standby{visibility:hidden}
+#standby{text-align:center;color:#f5dfb4}
+#glitter{z-index:1}#feedback{margin:0;min-height:1.5em;font-size:clamp(16px,1.4vw,26px)}
+.guide{font-size:clamp(16px,1.32vw,26px);line-height:1.32;display:grid;gap:.4em;margin:.6em 0;padding:0;list-style:none}.guide b{color:#f8d599}
+.actions{margin:12px 0 3px}#pose[hidden]{display:none}.lead{margin:0 0 10px}
+@media(max-width:700px){section{width:100%;padding:20px 5vw 0}#mirror{width:min(100%,440px)}h1{font-size:42px}}
+</style><main><canvas id="scene" aria-label="Snowy evergreen decorated with glass ornaments and a blue cartoon hawk"></canvas><header><span class="brand"><i>✧</i>CITT Holiday Window</span><div class="controls"><button id="settings">Display settings</button><button id="full">Full screen</button></div></header>
+<section><h1>Happy Holidays<br> <em>from CITT!</em></h1>
+<p class="lead">Step into the picture. Keep your face and hand in view.</p>
+<div id="mirror" aria-label="Mirrored webcam preview"><span id="standby">Webcam preview<br><small>Camera is off</small></span><video id="video" muted playsinline aria-label="Your mirrored webcam image"></video><canvas id="glitter" aria-hidden="true"></canvas></div>
+<ul class="guide"><li><b>Wave hello.</b> Move an open hand side to side. Watch the hawk wave through a trail of stars.</li>
+<li><b>Smile at the hawk.</b> Watch its beak open into a grin.</li>
+<li><b>Draw sparkles.</b> Point your index finger up, curl your other fingers, and trace a shape in the air.</li>
+<li id="pose"><b id="poseTitle"></b> <span id="instruction"></span></li></ul><div class="actions"><button id="start" class="primary">Start webcam</button><button id="demo">Try a preview</button></div><p id="feedback" role="status"></p></section>
+<footer><span id="status"><span class="dot">●</span> &nbsp;Camera off</span><span id="count">0 photo ornaments</span><span>Photos stay on this display for 10 minutes.</span></footer></main>
+<dialog id="panel"><h2>Display settings</h2><label for="mode">Photo ornaments</label><select id="mode"><option value="pose">Pose for a photo</option><option value="auto">Automatic passerby photos</option><option value="off">Gestures only</option></select><p>One person at a time. The tree holds the latest eight photos. Photos disappear when the page closes or the camera stops.</p><button id="clear">Clear ornaments</button> <button id="close">Done</button></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), c=el('scene'), g=c.getContext('2d'), video=el('video'), mode=el('mode');
+let W,H,scale,X,Y,photos=[],waveUntil=0,smileUntil=0,msgUntil=0,preview=0,stream,face,hand,active=false,seq=0;
+let seed=12125;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const snow=Array.from({length:145},()=>[rand(),rand(),rand()]),stars=Array.from({length:65},()=>[rand(),rand(),rand()]);
+const slots=[[0,180],[-48,238],[52,254],[-90,303],[20,325],[108,365],[-111,388],[-38,413]];
+const layers=Array.from({length:9},(_,i)=>{let y=130+i*36,w=34+i*20;return {y,w,needles:Array.from({length:Math.round(w)},()=>[rand()*2-1,rand(),rand()])}});
+function path(points,color){g.fillStyle=color;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
+function ellipse(x,y,rx,ry,color,angle=0){g.beginPath();g.ellipse(x,y,rx,ry,angle,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function line(x,y,a,b,color,w){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.stroke()}
+function spark(x,y,r,color){path([[x,y-r],[x+r*.2,y-r*.18],[x+r*.7,y],[x+r*.2,y+r*.18],[x,y+r],[x-r*.2,y+r*.18],[x-r*.7,y],[x-r*.2,y-r*.18]],color)}
+function size(){let rect=c.getBoundingClientRect();W=rect.width;H=rect.height;let d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);let foot=document.querySelector('footer').offsetTop;let small=innerWidth<=700;scale=small?Math.min(W/465,365/505):Math.min(W*.52/440,(foot-90)/515);X=W*(small?.5:.735);Y=foot-scale*505}
+new ResizeObserver(size).observe(c);new ResizeObserver(size).observe(document.querySelector('section'));
+// Jointed artwork lets the wing and beak respond independently.
+const navy='#172e53', blue='#225f9c', ivory='#fff7dc', gold='#f3b94e';
+const artwork=new Map();
+function feather(shape,fill){
+  if(!artwork.has(shape))artwork.set(shape,new Path2D(shape));
+  const outline=artwork.get(shape);
+  g.fillStyle=fill;g.fill(outline);g.strokeStyle=navy;g.lineWidth=1.8;g.lineJoin='round';g.stroke(outline);
+}
+let grin=0, lift=0, lastHawkTime=0;
+function drawHawk(t){
+  const blend=1-Math.exp(-Math.min(120,Math.max(0,t-lastHawkTime))/90);
+  lastHawkTime=t;
+  grin+=((t<smileUntil?1:0)-grin)*blend;
+  lift+=((t<waveUntil?1:0)-lift)*blend;
+  g.save();g.translate(0,78);g.scale(1.25,1.25);
+  // Tail, feet and folded wing sit behind the blue jacket.
+  feather('M10 14 Q31 21 40 17 Q35 29 22 28 Q28 34 32 32 Q17 40 8 29Z',ivory);
+  for(const x of [-9,10]){
+    line(x,24,x,34,gold,4);line(x-6,35,x+5,34,gold,3);
+  }
+  feather('M-12 -7 Q6 -17 18 -6 Q28 5 20 28 Q3 34 -16 27 Q-24 11 -12 -7Z',blue);
+  feather('M-9 -6 Q-2 -10 7 -6 L6 24 Q0 28 -7 24Z',ivory);
+  feather('M13 -4 Q29 -1 31 13 Q25 18 20 14 L16 17 Q12 8 13 -4Z','#558ab6');
+  g.save();g.translate(-13,2);
+  g.rotate(-.64+lift*(1.55+.46*Math.sin(t/155)));
+  feather('M3 -4 Q-9 -12 -24 -10 Q-34 -11 -40 -7 Q-36 -3 -25 -2 Q-38 -3 -39 2 Q-35 6 -23 5 Q-32 8 -32 11 Q-24 14 -15 8 Q-21 15 -16 15 Q-5 12 3 5Z',ivory);
+  feather('M4 -6 Q-3 -10 -13 -9 Q-10 -3 -14 7 Q-7 11 2 7Z',blue);
+  g.restore();
+  feather('M-22 -32 Q-14 -47 7 -43 Q25 -42 28 -24 L31 -14 L24 -16 L25 -8 L18 -11 Q5 1 -12 -5 Q-28 -11 -22 -32Z',ivory);
+  feather('M4 -39 Q29 -42 29 -22 L33 -14 L24 -17 L26 -10 L17 -14 Q20 -28 4 -39Z',blue);
+  // The upper bill stays fixed while the lower bill hinges down.
+  g.save();g.translate(2,-15);g.rotate(-.43*grin);
+  feather('M0 0 Q-9 13 -22 8 Q-27 6 -28 1 Q-11 5 0 0Z',gold);
+  if(grin>.15){feather('M-1 0 Q-11 10 -23 6 L-26 2 Q-11 5 -1 0Z','#6e3146');}
+  g.restore();
+  feather('M4 -17 Q-3 -29 -19 -25 Q-34 -25 -32 -10 Q-28 -16 -24 -15 Q-11 -10 4 -17Z','#ffce65');
+  if(grin<.48){ellipse(-3,-29,4.4,5.1,navy);ellipse(-4,-31,1.3,1.5,'white')}
+  else{g.beginPath();g.moveTo(-9,-28);g.quadraticCurveTo(-4,-36,2,-29);g.strokeStyle=navy;g.lineWidth=2.7;g.stroke()}
+  feather('M-15 -44 L13 -48 L16 -38 Q1 -42 -13 -37Z','#35405a');
+  feather('M-28 -46 L1 -57 L29 -49 L2 -41Z','#25314b');
+  line(20,-48,24,-37,gold,1.8);ellipse(24,-35,2.4,4,gold);
+  if(grin>.55){spark(-36,-27,4,'#ffdd90');spark(37,-32,5,'#ffd59c')}
+  g.restore();
+}
+const overlay=el('glitter'), ink=overlay.getContext('2d');
+let dust=[], lastTip=null, lastPalm=null, demoDrawUntil=0, demoWaveUntil=0;
+function addTip(x,y,t,kind="point"){
+  const prev=lastTip&&lastTip.kind===kind&&t-lastTip.t<230&&Math.hypot(x-lastTip.x,y-lastTip.y)<.3?lastTip:{x,y};
+  for(let i=1;i<=5;i++){
+    const k=i/5;
+    dust.push({x:prev.x+(x-prev.x)*k, y:prev.y+(y-prev.y)*k, t, kind, phase:rand()*6.28, tint:['#fff06e','#ff7496','#65ffe5'][i%3]});
+  }
+  lastTip={x,y,t,kind};
+}
+function paintDust(ctx,t,x0,y0,w,h,multiplier){
+  ctx.save();
+  for(const p of dust){
+    const age=(t-p.t)/1650;
+    if(age<0||age>=1)continue;
+    const spread=p.kind==='wave'?42:23;
+    const x=x0+p.x*w+Math.cos(p.phase)*age*spread;
+    const y=y0+p.y*h+Math.sin(p.phase)*age*spread+age*age*14;
+    const r=(p.kind==='wave'?14:10)*multiplier*(1-age*.7)*(.82+.18*Math.cos(t/120+p.phase));
+    ctx.globalAlpha=Math.min(1,(1-age)*2);ctx.fillStyle=p.tint;
+    ctx.beginPath();
+    for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?r*.29:r;ctx.lineTo(x+rad*Math.cos(a),y+rad*Math.sin(a))}
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fffbea';ctx.beginPath();ctx.arc(x,y,r*.23,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawDust(t){
+  if(t<demoWaveUntil)addTip(.5+.3*Math.sin(t/200),.48+.08*Math.cos(t/170),t,'wave');
+  else if(t<demoDrawUntil){const a=(t-demoDrawUntil)/390;addTip(.5+.23*Math.cos(a),.53+.27*Math.sin(2*a),t)}
+  dust=dust.filter(p=>t-p.t<1650).slice(-260);
+  const w=overlay.clientWidth,h=overlay.clientHeight;
+  if(!w||!h)return;
+  const d=Math.min(devicePixelRatio,2);
+  if(overlay.width!==Math.round(w*d)||overlay.height!==Math.round(h*d)){overlay.width=Math.round(w*d);overlay.height=Math.round(h*d)}
+  ink.setTransform(d,0,0,d,0,0);ink.clearRect(0,0,w,h);
+  const ratio=video.videoWidth/video.videoHeight||4/3, vw=Math.min(w,h*ratio),vh=vw/ratio;
+  paintDust(ink,t,(w-vw)/2,(h-vh)/2,vw,vh,1);
+  // Echo the mirrored trail at tree scale for people watching from the hallway.
+  paintDust(g,t,X-185*scale,Y+120*scale,370*scale,300*scale,Math.max(.8,scale));
+}
+function trackPoint(hands,t){
+  const pointer=hands.find(p=>p[8].y<p[6].y-.02&&[12,16,20].filter(i=>p[i].y>=p[i-2].y-.005).length>=2);
+  if(pointer)addTip(1-pointer[8].x,pointer[8].y,t);
+  else{
+    const palm=hands.find(p=>[8,12,16,20].every(i=>p[i].y<p[i-2].y-.006));
+    if(palm){
+      const x=1-palm[9].x,y=palm[9].y;
+      if(lastPalm&&t-lastPalm.t<300&&Math.hypot(x-lastPalm.x,y-lastPalm.y)>.009)addTip(x,y,t,'wave');
+      lastPalm={x,y,t};
+    }else{lastPalm=null;lastTip=null}
+  }
+}
+function scene(t){if(!W)return;g.clearRect(0,0,W,H);stars.forEach(([x,y,r])=>spark(x*W,y*H,1+r*3,'#e2d3a784'));g.save();g.translate(X,Y);g.scale(scale,scale);
+for(let i=-9;i<=9;i++){let x=i*72,y=466+Math.sin(i*9)*11,h=55+25*Math.cos(i*8);path([[x-31,y],[x,y-h],[x+32,y]],'#30534b')}
+g.fillStyle='#a6c0ac';g.beginPath();g.moveTo(-2400,500);g.quadraticCurveTo(-280,444,0,468);g.quadraticCurveTo(160,485,530,443);g.lineTo(2400,530);g.lineTo(2400,1200);g.lineTo(-2400,1200);g.fill();ellipse(0,473,138,8,'#668b79');line(0,409,0,471,'#795a3d',24);
+for(let i=8;i>=0;i--){let {w,y,needles}=layers[i];let pts=[[0,y-65]];for(let k=0;k<=32;k++){let f=k/16-1;pts.push([f*w,y+18*(1-f*f)+(k%2)*5])}path(pts,['#23594a','#21604d','#286953'][i%3]);for(let [f,v,b] of needles){let x=f*w*v, yy=y-61+v*(76+10*(1-f*f));line(x,yy,x+f*(5+8*b),yy+4+b*5,b>.65?'#649374':'#37775c',1.35)}}
+for(let j=0;j<4;j++){let y=153+j*73,w=26+j*37;g.beginPath();g.moveTo(-w,y);g.quadraticCurveTo(0,y+55,w,y+12);g.strokeStyle='#c79e60';g.lineWidth=1.7;g.stroke();for(let k=0;k<=12;k++){let f=k/12,x=(2*f-1)*w,yy=y+110*f*(1-f)+12*f*f;g.shadowColor='#ffd576';g.shadowBlur=7;ellipse(x,yy,2.5,2.5,'#ffe9a3');g.shadowBlur=0}}
+slots.forEach(([x,y],i)=>{let p=photos[i],r=p?21:10+(i%3)*1.4;line(x,y-r-12,x,y-r,'#d5bd85',1);g.fillStyle='#d0ac68';g.fillRect(x-4,y-r-3,8,5);let grad=g.createRadialGradient(x-r*.4,y-r*.5,1,x,y,r);let pal=i%3===0?['#ffb19c','#bd5149','#692e31']:i%3===1?['#ffebad','#daa755','#886431']:['#e2ece1','#9db7a5','#597e70'];pal.forEach((s,k)=>grad.addColorStop(k/2,s));ellipse(x,y,r,r,grad);if(p){g.save();g.beginPath();g.arc(x,y,r-2,0,7);g.clip();g.drawImage(p.img,x-r,y-r,2*r,2*r);g.restore()}else{spark(x,y,5,'#fff1c6');ellipse(x-r*.42,y-r*.48,1.5,2.6,'#fff4d8')}});drawHawk(t);g.restore();
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;snow.forEach(([x,y,r])=>ellipse(((x*W+(reduced?0:8*Math.sin(t/4200+x*40)))+W)%W,(y*H+(reduced?0:t*(.005+.012*r)))%H,.6+r*1.2,.6+r*1.2,'#e9f0df92'))}
+function message(s,d=2800){el('feedback').textContent=s;msgUntil=performance.now()+d}
+function count(){el('count').textContent=photos.length+' photo ornament'+(photos.length===1?'':'s')}
+function animate(t){if(t-(animate.last||-100)>32){animate.last=t;let old=photos.length;photos=photos.filter(p=>Date.now()-p.at<600000);if(old!==photos.length)count();if(t>msgUntil&&el('feedback').textContent)el('feedback').textContent='';scene(t);drawDust(t)}requestAnimationFrame(animate)}requestAnimationFrame(animate);
+function instructions(){
+  el('poseTitle').textContent=mode.value==='auto'?'Automatic photo ornaments.':mode.value==='off'?'Photos are off.':'Pose for an ornament.';
+  el('instruction').textContent={pose:'Stand alone. Hold an open palm still for the three-second countdown. Lower it to cancel.',auto:'Stand alone in view for three seconds. Step away to cancel.',off:'Try waving, smiling, or drawing instead.'}[mode.value];
+  resetVisit();
+}
+let anchor=null,since=0,lastSeen=0,taken=false,trail=[],lastWave=0;
+let posePalm=null;function resetVisit(){posePalm=null;anchor=null;since=0;lastSeen=0;taken=false;trail=[]}
+instructions();mode.onchange=()=>{instructions();message('Photo setting updated.')};
+el('settings').onclick=()=>el('panel').showModal();el('close').onclick=()=>el('panel').close();el('clear').onclick=()=>{photos=[];count();message('Tree cleared.');el('panel').close()};
+el('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{message('Use your browser’s full-screen control.')}};document.onfullscreenchange=()=>el('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen';
+function hang(img){photos.unshift({img,at:Date.now()});photos.length=Math.min(8,photos.length);count()}
+el('demo').onclick=()=>{let t=performance.now();switch(preview++%4){case 0:demoWaveUntil=waveUntil=t+2700;message('Hello! Watch the hawk wave through a trail of stars.');break;case 1:smileUntil=t+2700;message('The hawk smiles back!');break;case 2:demoDrawUntil=t+2600;message('Trace a shape with one finger.');break;case 3:let sample=document.createElement('canvas');sample.width=sample.height=144;let b=sample.getContext('2d');b.fillStyle='#9c4844';b.fillRect(0,0,144,144);b.fillStyle='#ffe8bf';b.textAlign='center';b.font='74px Georgia';b.fillText('❄',72,98);hang(sample);message('A sample ornament joined the tree.')}};
+function snapshot(box){let w=video.videoWidth,h=video.videoHeight,s=Math.min(w,h,1.5*Math.max(box.w*w,box.h*h)),x=Math.max(0,Math.min(w-s,box.x*w-s/2)),y=Math.max(0,Math.min(h-s,box.y*h-s/2));let pic=document.createElement('canvas');pic.width=pic.height=144;let b=pic.getContext('2d');b.translate(144,0);b.scale(-1,1);b.drawImage(video,x,y,s,s,0,0,144,144);hang(pic)}
+function bounds(points){let xs=points.map(p=>p.x),ys=points.map(p=>p.y),l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys);return {x:(l+r)/2,y:(u+b)/2,w:r-l,h:b-u}}
+function interpret(f,h,t){trackPoint(h.landmarks,t);let faces=f.faceLandmarks,box=faces.length===1?bounds(faces[0]):null, palm=h.landmarks.find(p=>[8,12,16,20].every(i=>p[i].y<p[i-2].y-.006));if(palm){trail.push({x:palm[0].x,t});trail=trail.filter(s=>t-s.t<1100);if(t-lastWave>1900&&trail.length>=4){let xs=trail.map(s=>s.x),first=xs[0],last=xs.at(-1);if(xs.some(x=>(x-first>.045&&x-last>.045)||(first-x>.045&&last-x>.045))){lastWave=t;waveUntil=t+2100;message('Hello to you, too!');trail=[]}}}else trail=[];
+if(f.faceBlendshapes?.some(s=>s.categories.filter(c=>c.categoryName.startsWith('mouthSmile')).reduce((a,c)=>a+c.score,0)>.78)){if(t>smileUntil && t>waveUntil)message('The hawk smiles back!');smileUntil=t+950}
+if(!box){since=0;if(t-lastSeen>1400)resetVisit();return}if(anchor&&Math.hypot(anchor.x-box.x,anchor.y-box.y)>.16){since=0;taken=false}anchor=box;lastSeen=t;
+if(mode.value==='pose'&&palm){
+  const wrist=palm[0];
+  if(!posePalm||Math.hypot(wrist.x-posePalm.x,wrist.y-posePalm.y)>.035){since=0;posePalm={x:wrist.x,y:wrist.y}}
+}else posePalm=null;
+if(mode.value==='off'||taken||(!palm&&mode.value==='pose')){since=0;return}if(!since)since=t;let left=3-Math.floor((t-since)/1000);if(left>0)message('Photo in '+left+'…',350);else{snapshot(box);taken=true;message('There you are! Happy holidays!',3500)}}
+const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3',models='https://storage.googleapis.com/mediapipe-models/';
+function status(s){el('status').textContent=s}
+function stop(){lastPalm=null;demoWaveUntil=0;waveUntil=smileUntil=0;dust=[];lastTip=null;demoDrawUntil=0;seq++;active=false;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;face?.close();hand?.close();face=hand=null;photos=[];count();resetVisit();document.body.classList.remove('running');el('start').disabled=false;el('start').textContent='Start webcam';status('●  Camera off')}
+async function start(){if(active){stop();message('Camera stopped. Photos cleared.');return}let token=++seq;el('start').disabled=true;try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Open this file directly or use an HTTPS page.');status('Requesting webcam…');let camera=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});if(token!==seq){camera.getTracks().forEach(t=>t.stop());return}stream=camera;video.srcObject=stream;await video.play();status('Loading gesture models…');let {FilesetResolver,FaceLandmarker,HandLandmarker}=await import(base);let fs=await FilesetResolver.forVisionTasks(base+'/wasm');
+async function make(Type,name,opts){return Type.createFromOptions(fs,{baseOptions:{modelAssetPath:models+name+'/'+name+'/float16/1/'+name+'.task'},runningMode:'VIDEO',...opts})}
+let a=await make(FaceLandmarker,'face_landmarker',{numFaces:2,outputFaceBlendshapes:true});if(token!==seq){a.close();return}face=a;let b=await make(HandLandmarker,'hand_landmarker',{numHands:2});if(token!==seq){b.close();return}hand=b;photos=[];count();active=true;document.body.classList.add('running');el('start').disabled=false;el('start').textContent='Stop webcam';status('●  Camera live');stream.getVideoTracks()[0].onended=()=>{if(token===seq){stop();message('Camera disconnected. Reconnect it and start again.',8000)}};let prev=-1;function tick(){if(token!==seq)return;try{if(video.readyState>=2&&prev!==video.currentTime){prev=video.currentTime;let t=performance.now();interpret(face.detectForVideo(video,t),hand.detectForVideo(video,t),t)}}catch{stop();message('Tracking stopped. Start the webcam to retry.',8000);return}setTimeout(tick,90)}tick()}catch(e){if(token!==seq)return;stop();message(({NotAllowedError:'Allow camera access in your browser and try again.',NotFoundError:'Connect a webcam, or try the preview.',NotReadableError:'Close other apps using the webcam and retry.'})[e.name]||'Could not start tracking. Check your internet connection and camera access, then retry.',12000)}}
+el('start').onclick=start;window.addEventListener('pagehide',stop);
+</script></html>
