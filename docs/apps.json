@@ -254,6 +254,18 @@
             "src": "img/family.webp",
             "aria": "Open the Family Futures sociology simulation"
           }
+        },
+        {
+          "title": "Holiday Window",
+          "description": "A seasonal greeting from CITT that runs in the browser, with no account and nothing to install. Visitors step into a snowy scene and drive it with gestures: wave and the tree topper waves back, smile and it smiles back, point an index finger to draw a string of lights in the air, hold up a peace sign to make it snow, and stand still with an open palm to pose for an ornament. The greeting line, the topper character and the ornament behavior are configurable, and the page copies a configured link so a specific team, class or recipient opens straight into the version meant for them.",
+          "url": "xmas.html",
+          "cta": "Open the holiday window",
+          "external": false,
+          "thumb": {
+            "kind": "image",
+            "src": "img/xmas.webp",
+            "aria": "Open the Holiday Window greeting from CITT"
+          }
         }
       ]
     }
