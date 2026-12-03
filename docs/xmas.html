@@ -27,7 +27,7 @@ h1{font-size:clamp(42px,4.2vw,85px);margin:0 0 13px;line-height:1.04}
 <ul class="guide"><li><b>Wave hello.</b> Move an open hand side to side. The hawk waves back as Christmas fireworks bloom.</li>
 <li><b>Smile at the hawk.</b> Watch its beak open into a grin.</li>
 <li><b>Draw Christmas lights.</b> Point your index finger up, curl your other fingers, and trace a glowing string of bulbs in the air.</li>
-<li><b>Make it snow.</b> Keep both hands in view, one on each side. Lift and lower them together.</li>
+<li><b>Make it snow.</b> Hold up a peace sign ✌ with either hand for half a second.</li>
 <li id="pose"><b id="poseTitle"></b> <span id="instruction"></span></li></ul><div class="actions"><button id="demo">Try a preview</button></div><p id="feedback" role="status"></p></section>
 <footer><span id="status"><span class="dot">●</span> &nbsp;Camera off</span><span id="count">0 photo ornaments</span><span>Photos stay on this display for 10 minutes.</span></footer></main>
 <dialog id="panel"><h2>Display settings</h2><label for="mode">Photo ornaments</label><select id="mode"><option value="pose">Pose for a photo</option><option value="auto">Automatic passerby photos</option><option value="off">Gestures only</option></select><p>One person at a time. The tree holds the latest eight photos. Photos disappear when the page closes or the camera stops.</p><button id="clear">Clear ornaments</button> <button id="close">Done</button></dialog>
@@ -203,21 +203,26 @@ el('sound').onclick=()=>{
   el('sound').setAttribute('aria-pressed',String(soundOn));
   if(soundOn)jingle('smile');
 };
-let stormUntil=0, armTrail=[];
+let stormUntil=0, peaceSince=null, peaceSeen=-Infinity, peaceUsed=false;
 function snowfall(t){
-  stormUntil=t+8000;litUntil=t+2800;armTrail=[];jingle('snow');message('Let it snow!',3000);
+  stormUntil=t+8000;litUntil=t+2800;jingle('snow');message('Let it snow!',3000);
 }
-function checkArms(hands,t){
-  if(hands.length!==2){armTrail=[];return false}
-  const wrists=hands.map(p=>p[0]).sort((a,b)=>a.x-b.x);
-  if(wrists[1].x-wrists[0].x<.14){armTrail=[];return false}
-  const ys=wrists.map(p=>p.y);
-  armTrail=armTrail.filter(p=>t-p.t<2200);
-  armTrail.push({ys,t});
-  if(t>=stormUntil){
-    const first=armTrail[0].ys;
-    const moved=armTrail.some(p=>ys.every((y,i)=>first[i]-p.ys[i]>.065&&y-p.ys[i]>.065));
-    if(moved)snowfall(t);
+function isPeaceSign(p){
+  // Measure extension along each finger relative to palm size, in camera pixels.
+  const aspect=video.videoWidth/video.videoHeight||4/3;
+  const distance=(a,b)=>Math.hypot((p[a].x-p[b].x)*aspect,p[a].y-p[b].y);
+  const palm=distance(0,9);
+  if(palm<.005)return false;
+  const extension=tip=>(distance(tip,0)-distance(tip-2,0))/palm;
+  return extension(8)>.19 && extension(12)>.19 &&
+         extension(16)<.13 && extension(20)<.13 && distance(8,12)>palm*.20;
+}
+function checkPeace(hands,t){
+  if(!hands.some(isPeaceSign))return false;
+  if(t-peaceSeen>240){peaceSince=t;peaceUsed=false}
+  peaceSeen=t;
+  if(!peaceUsed && t>=stormUntil && t-peaceSince>=500){
+    peaceUsed=true;snowfall(t);
   }
   return true;
 }
@@ -262,7 +267,7 @@ function hang(img){jingle("photo");litUntil=performance.now()+3000;if(photos.len
 el('demo').onclick=()=>{unlockSound();let t=performance.now();switch(preview++%5){case 0:jingle("wave");demoWaveUntil=waveUntil=t+2700;message('Hello! The hawk waves back as Christmas fireworks bloom.');break;case 1:jingle("smile");smileUntil=t+2700;message('The hawk smiles back!');break;case 2:jingle("draw");demoDrawUntil=t+2600;message('Trace a shape with one finger.');break;case 3:let sample=document.createElement('canvas');sample.width=sample.height=144;let b=sample.getContext('2d');b.fillStyle='#9c4844';b.fillRect(0,0,144,144);b.fillStyle='#ffe8bf';b.textAlign='center';b.font='74px Georgia';b.fillText('❄',72,98);hang(sample);message('A sample ornament joined the tree.');break;case 4:snowfall(t)}};
 function snapshot(box){let w=video.videoWidth,h=video.videoHeight,s=Math.min(w,h,1.5*Math.max(box.w*w,box.h*h)),x=Math.max(0,Math.min(w-s,box.x*w-s/2)),y=Math.max(0,Math.min(h-s,box.y*h-s/2));let pic=document.createElement('canvas');pic.width=pic.height=144;let b=pic.getContext('2d');b.translate(144,0);b.scale(-1,1);b.drawImage(video,x,y,s,s,0,0,144,144);hang(pic)}
 function bounds(points){let xs=points.map(p=>p.x),ys=points.map(p=>p.y),l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys);return {x:(l+r)/2,y:(u+b)/2,w:r-l,h:b-u}}
-function interpret(f,h,t){if(checkArms(h.landmarks,t)){since=0;posePalm=null;trail=[];lastPalm=null;lastTip=null;return}trackPoint(h.landmarks,t);let faces=f.faceLandmarks,box=faces.length===1?bounds(faces[0]):null, palm=h.landmarks.find(p=>[8,12,16,20].every(i=>p[i].y<p[i-2].y-.006));if(palm){trail.push({x:palm[0].x,t});trail=trail.filter(s=>t-s.t<1100);if(t-lastWave>1900&&trail.length>=4){let xs=trail.map(s=>s.x),first=xs[0],last=xs.at(-1);if(xs.some(x=>(x-first>.045&&x-last>.045)||(first-x>.045&&last-x>.045))){lastWave=t;jingle("wave");waveUntil=t+2100;message('Hello to you, too!');trail=[]}}}else trail=[];
+function interpret(f,h,t){if(checkPeace(h.landmarks,t)){since=0;posePalm=null;trail=[];lastPalm=null;lastTip=null;return}trackPoint(h.landmarks,t);let faces=f.faceLandmarks,box=faces.length===1?bounds(faces[0]):null, palm=h.landmarks.find(p=>[8,12,16,20].every(i=>p[i].y<p[i-2].y-.006));if(palm){trail.push({x:palm[0].x,t});trail=trail.filter(s=>t-s.t<1100);if(t-lastWave>1900&&trail.length>=4){let xs=trail.map(s=>s.x),first=xs[0],last=xs.at(-1);if(xs.some(x=>(x-first>.045&&x-last>.045)||(first-x>.045&&last-x>.045))){lastWave=t;jingle("wave");waveUntil=t+2100;message('Hello to you, too!');trail=[]}}}else trail=[];
 if(f.faceBlendshapes?.some(s=>s.categories.filter(c=>c.categoryName.startsWith('mouthSmile')).reduce((a,c)=>a+c.score,0)>.78)){if(t>smileUntil){jingle('smile');if(t>waveUntil)message('The hawk smiles back!')}smileUntil=t+950}
 if(!box){since=0;if(t-lastSeen>1400)resetVisit();return}if(anchor&&Math.hypot(anchor.x-box.x,anchor.y-box.y)>.16){since=0}anchor=box;lastSeen=t;
 if(mode.value==='pose'&&taken){
@@ -279,7 +284,7 @@ if(mode.value==='pose'&&palm){
 if(mode.value==='off'||taken||(!palm&&mode.value==='pose')){since=0;return}if(!since)since=t;let left=3-Math.floor((t-since)/1000);if(left>0)message('Photo in '+left+'…',350);else{snapshot(box);taken=true;message(mode.value==='pose'?'Photo added! Lower your hand, then pose again.':'Photo added! Step out and return for another.',3500)}}
 const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3',models='https://storage.googleapis.com/mediapipe-models/';
 function status(s){el('status').textContent=s}
-function stop(){stormUntil=0;armTrail=[];lastDraw=-Infinity;litUntil=0;lastPalm=null;demoWaveUntil=0;waveUntil=smileUntil=0;dust=[];lastTip=null;demoDrawUntil=0;seq++;active=false;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;face?.close();hand?.close();face=hand=null;photos=[];count();resetVisit();document.body.classList.remove('running');el('start').disabled=false;el('start').textContent='Start webcam';status('●  Camera off')}
+function stop(){stormUntil=0;peaceSince=null;peaceSeen=-Infinity;peaceUsed=false;lastDraw=-Infinity;litUntil=0;lastPalm=null;demoWaveUntil=0;waveUntil=smileUntil=0;dust=[];lastTip=null;demoDrawUntil=0;seq++;active=false;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;face?.close();hand?.close();face=hand=null;photos=[];count();resetVisit();document.body.classList.remove('running');el('start').disabled=false;el('start').textContent='Start webcam';status('●  Camera off')}
 async function start(){if(active){stop();message('Camera stopped. Photos cleared.');return}unlockSound();let token=++seq;el('start').disabled=true;el('start').textContent='Starting webcam…';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Open this file directly or use an HTTPS page.');status('Requesting webcam…');let camera=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});if(token!==seq){camera.getTracks().forEach(t=>t.stop());return}stream=camera;video.srcObject=stream;await video.play();status('Loading gesture models…');let {FilesetResolver,FaceLandmarker,HandLandmarker}=await import(base);let fs=await FilesetResolver.forVisionTasks(base+'/wasm');
 async function make(Type,name,opts){return Type.createFromOptions(fs,{baseOptions:{modelAssetPath:models+name+'/'+name+'/float16/1/'+name+'.task'},runningMode:'VIDEO',...opts})}
 let a=await make(FaceLandmarker,'face_landmarker',{numFaces:2,outputFaceBlendshapes:true});if(token!==seq){a.close();return}face=a;let b=await make(HandLandmarker,'hand_landmarker',{numHands:2});if(token!==seq){b.close();return}hand=b;photos=[];count();active=true;document.body.classList.add('running');el('start').disabled=false;el('start').textContent='Stop webcam';status('●  Camera live');stream.getVideoTracks()[0].onended=()=>{if(token===seq){stop();message('Camera disconnected. Reconnect it and start again.',8000)}};let prev=-1;function tick(){if(token!==seq)return;try{if(video.readyState>=2&&prev!==video.currentTime){prev=video.currentTime;let t=performance.now();interpret(face.detectForVideo(video,t),hand.detectForVideo(video,t),t)}}catch{stop();message('Tracking stopped. Start the webcam to retry.',8000);return}setTimeout(tick,90)}tick()}catch(e){if(token!==seq)return;stop();message(({NotAllowedError:'Allow camera access in your browser and try again.',NotFoundError:'Connect a webcam, or try the preview.',NotReadableError:'Close other apps using the webcam and retry.'})[e.name]||'Could not start tracking. Check your internet connection and camera access, then retry.',12000)}}
