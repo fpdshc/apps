@@ -32,7 +32,8 @@ h1{font-size:clamp(42px,4.2vw,85px);margin:0 0 13px;line-height:1.04}
 <li id="pose"><b id="poseTitle"></b> <span id="instruction"></span></li></ul><div class="actions"><button id="demo">Try a preview</button></div><p id="feedback" role="status"></p></section>
 <footer><span id="status"><span class="dot">●</span> &nbsp;Camera off</span><span id="count">0 photo ornaments</span><span id="retentionNotice">Photos stay on this display for up to 4 hours.</span></footer></main>
 <dialog id="panel"><h2>Display settings</h2><label for="greeting">Greeting line (up to 40 characters)</label><input id="greeting" type="text" maxlength="40" value="from CITT!" placeholder="from CITT!" aria-describedby="greetingHelp"><small id="greetingHelp">For example, “from the Library!” or “to Maya!”</small>
-<label for="avatar">Tree topper</label><select id="avatar"><option value="hawk">Blue hawk</option><option value="santa">Santa</option><option value="reindeer">Reindeer</option><option value="snowman">Snowman</option></select><label for="mode">Photo ornaments</label><select id="mode"><option value="pose">Pose for a photo</option><option value="auto">Automatic passerby photos</option><option value="off">Gestures only</option></select><label for="retention">Keep photo ornaments for</label><select id="retention" aria-describedby="retentionHelp"><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240" selected>4 hours</option><option value="480">8 hours</option></select><p id="retentionHelp">Applies to current and future ornaments, measured from when each photo was taken.</p><p>One person at a time. The tree holds the latest eight photos. Photos disappear when the page closes or the camera stops.</p><button id="clear">Clear ornaments</button> <button id="close">Done</button></dialog>
+<label for="avatar">Tree topper</label><select id="avatar"><option value="hawk">Blue hawk</option><option value="santa">Santa</option><option value="reindeer">Reindeer</option><option value="snowman">Snowman</option></select><label for="mode">Photo ornaments</label><select id="mode"><option value="pose">Pose for a photo</option><option value="auto">Automatic passerby photos</option><option value="off">Gestures only</option></select><label for="retention">Keep photo ornaments for</label><select id="retention" aria-describedby="retentionHelp"><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240" selected>4 hours</option><option value="480">8 hours</option></select><p id="retentionHelp">Applies to current and future ornaments, measured from when each photo was taken.</p><p>One person at a time. The tree holds the latest eight photos. Photos disappear when the page closes or the camera stops.</p><button id="copyLink" type="button">Copy configured link</button><p id="linkStatus" role="status"></p><input id="linkFallback" hidden readonly aria-label="Configured link to copy">
+<button id="clear">Clear ornaments</button> <button id="close">Done</button></dialog>
 <script>
 'use strict';
 const el=id=>document.getElementById(id), c=el('scene'), g=c.getContext('2d'), video=el('video'), mode=el('mode');
@@ -70,9 +71,51 @@ try{
   if(typeof saved.greeting==='string')greetingField.value=saved.greeting.slice(0,40);
   if(Object.hasOwn(avatars,saved.avatar))avatarField.value=saved.avatar;
 }catch{}
+const localFile=location.protocol==='file:';
+const initialURL=new URL(location.href);
+const shared=localFile && initialURL.hash.startsWith('#window?')
+  ? new URLSearchParams(initialURL.hash.slice(8)) : initialURL.searchParams;
+if(shared.has('greeting'))greetingField.value=shared.get('greeting').slice(0,40);
+function restoreOption(field,name){
+  const value=shared.get(name);
+  if(value!==null && Array.from(field.options).some(option=>option.value===value))field.value=value;
+}
+restoreOption(avatarField,'avatar');
+restoreOption(mode,'mode');
 refreshPersonalization();
+function configuredURL(){
+  const url=new URL(location.href);
+  const params=localFile?new URLSearchParams():url.searchParams;
+  params.set('greeting',el('dedication').textContent);
+  params.set('avatar',selectedAvatar);
+  params.set('mode',mode.value);
+  params.set('minutes',retention.value);
+  params.set('sound',soundOn?'on':'off');
+  if(localFile)url.hash='window?'+params.toString();
+  return url.href;
+}
+function syncURL(){
+  el('linkStatus').textContent='';
+  el('linkFallback').hidden=true;
+  const href=configuredURL();
+  if(location.href===href)return;
+  try{history.replaceState(history.state,'',href)}
+  catch{el('linkStatus').textContent='Use Copy configured link to save these settings.'}
+}
+el('copyLink').onclick=async()=>{
+  const href=configuredURL();
+  const field=el('linkFallback');
+  try{
+    await navigator.clipboard.writeText(href);
+    field.hidden=true;el('linkStatus').textContent=localFile?'Local bookmark copied. Share from a hosted page for a link others can open.':'Configured link copied.';
+  }catch{
+    field.hidden=false;field.value=href;field.focus();field.select();
+    el('linkStatus').textContent=localFile?'Copy this local bookmark. For sharing, open a hosted copy of the page.':'Copy the selected link.';
+  }
+};
 function savePersonalization(){
   refreshPersonalization();
+  syncURL();
   try{localStorage.setItem('holiday-window.personalization',JSON.stringify({greeting:greetingField.value,avatar:selectedAvatar}))}catch{}
 }
 greetingField.oninput=savePersonalization;avatarField.onchange=savePersonalization;
@@ -270,7 +313,7 @@ const melodies={
   photo:[[0,67],[.13,72],[.26,76],[.48,72],[.48,79]],
   snow:[[0,91],[.18,88],[.36,84],[.57,79],[.81,76],[1.04,72]]
 };
-let soundOn=true, synth, master, lastDraw=-Infinity;
+let soundOn=shared.get('sound')!=='off', synth, master, lastDraw=-Infinity;
 function unlockSound(){
   if(!soundOn)return;
   try{
@@ -295,11 +338,15 @@ function jingle(action){
     }
   }
 }
+function updateSoundLabel(){
+  el('sound').textContent=soundOn?'Sound on':'Sound off';
+  el('sound').setAttribute('aria-pressed',String(soundOn));
+}
+updateSoundLabel();
 el('sound').onclick=()=>{
   soundOn=!soundOn;unlockSound();
   if(master)master.gain.value=soundOn?.13:0;
-  el('sound').textContent=soundOn?'Sound on':'Sound off';
-  el('sound').setAttribute('aria-pressed',String(soundOn));
+  updateSoundLabel();syncURL();
   if(soundOn)jingle('smile');
 };
 let stormUntil=0, peaceSince=null, peaceSeen=-Infinity, peaceUsed=false;
@@ -356,6 +403,7 @@ try{
   const saved=localStorage.getItem(retentionKey);
   if(Array.from(retention.options).some(option=>option.value===saved))retention.value=saved;
 }catch{}
+restoreOption(retention,'minutes');
 let retentionMs;
 function expirePhotos(now){
   while(photos.length && now-photos[0].at>=retentionMs){photos.shift();count()}
@@ -367,7 +415,7 @@ function applyRetention(){
 }
 applyRetention();
 retention.onchange=()=>{
-  applyRetention();
+  applyRetention();syncURL();
   try{localStorage.setItem(retentionKey,retention.value)}catch{}
 };
 function animate(t){if(t-(animate.last||-100)>32){animate.last=t;expirePhotos(Date.now());if(t>msgUntil&&el('feedback').textContent)el('feedback').textContent='';scene(t);drawDust(t)}requestAnimationFrame(animate)}requestAnimationFrame(animate);
@@ -378,7 +426,7 @@ function instructions(){
 }
 let anchor=null,since=0,lastSeen=0,taken=false,trail=[],lastWave=0;
 let releasedAt=null, posePalm=null;function resetVisit(){releasedAt=null;posePalm=null;anchor=null;since=0;lastSeen=0;taken=false;trail=[]}
-instructions();mode.onchange=()=>{instructions();message('Photo setting updated.')};
+instructions();mode.onchange=()=>{instructions();syncURL();message('Photo setting updated.')};
 el('settings').onclick=()=>el('panel').showModal();el('close').onclick=()=>el('panel').close();el('clear').onclick=()=>{photos=[];resetVisit();count();message('Tree cleared.');el('panel').close()};
 el('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{message('Use your browser’s full-screen control.')}};document.onfullscreenchange=()=>el('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen';
 function hang(img){jingle("photo");litUntil=performance.now()+3000;if(photos.length===8)photos.shift();photos.push({img,at:Date.now()});count()}
