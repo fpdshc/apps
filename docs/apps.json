@@ -46,18 +46,6 @@
           }
         },
         {
-          "title": "Online Module Designer",
-          "description": "A custom Gemini Gem for designing online learning modules, from outcomes and activities to assessment.",
-          "url": "https://gemini.google.com/gem/1sPeVIqY5wtESVwGFn6kmgFNon0UXTV6S?usp=sharing",
-          "cta": "Open the Gem",
-          "external": true,
-          "thumb": {
-            "kind": "image",
-            "src": "img/online-module-designer.webp",
-            "aria": "Open the Online Module Designer Gem"
-          }
-        },
-        {
           "title": "AI Literacy Resources",
           "description": "A Canvas course collecting ready-to-use AI literacy materials for students, in two modules. One gathers AI literacy frameworks, research and FAQs, and resources for teaching AI literacy across the curriculum. The other is a set of sample SLS (Student Life Skills) activities on using AI for college and career success: resources for using AI ethically to support your learning, a knowledge check quiz on ethical AI use, an academic habits AI coaching activity to try, a discussion on building your own AI learning tool, a dynamic assessment quiz, and a Career Dreamer assignment using Google's AI career exploration tool.",
           "url": "https://hcc.instructure.com/courses/175837",
@@ -91,18 +79,6 @@
             "kind": "image",
             "src": "img/academic-habits-coach.webp",
             "aria": "Start the Academic Habits Coach activity"
-          }
-        },
-        {
-          "title": "AI Teaching Coach",
-          "description": "An AI chat that helps instructors identify and mitigate the teaching issues affecting student success, pairing each one with evidence-based strategies. It asks what you teach and whether the course is online, face-to-face or both, then works through what may be getting in the way and what to try. The <a href=\"https://drive.google.com/drive/folders/1DRF6FowKQsY14sfsDHawdYwC_ly6-O0T\" target=\"_blank\" rel=\"noopener noreferrer\">instructions and resources</a> are in a shared folder, and <a href=\"https://fpdshc.github.io/apps/teaching.html\">From a teaching issue to a practical next step</a> is a non-AI worksheet version: about 10–15 minutes, saved only in your own browser, ending in a focused change, the language to use with students, and a way to check the result.",
-          "url": "https://www.playlab.ai/project/cmveacw8o8jxjmt0wi6xzgqm4",
-          "cta": "Start the coach",
-          "external": true,
-          "thumb": {
-            "kind": "image",
-            "src": "img/ai-teaching-coach.webp",
-            "aria": "Start the AI Teaching Coach activity"
           }
         }
       ]
@@ -159,8 +135,32 @@
       "navLabel": "Teaching resources",
       "icon": "professor",
       "palette": "blend",
-      "intro": "Canvas courses and checklists for teaching in Canvas, from getting started to teaching online.",
+      "intro": "Canvas courses, checklists, and AI teaching tools for planning and improving your courses.",
       "cards": [
+        {
+          "title": "AI Teaching Coach",
+          "description": "An AI chat that helps instructors identify and mitigate the teaching issues affecting student success, pairing each one with evidence-based strategies. It asks what you teach and whether the course is online, face-to-face or both, then works through what may be getting in the way and what to try. The <a href=\"https://drive.google.com/drive/folders/1DRF6FowKQsY14sfsDHawdYwC_ly6-O0T\" target=\"_blank\" rel=\"noopener noreferrer\">instructions and resources</a> are in a shared folder, and <a href=\"https://fpdshc.github.io/apps/teaching.html\">From a teaching issue to a practical next step</a> is a non-AI worksheet version: about 10–15 minutes, saved only in your own browser, ending in a focused change, the language to use with students, and a way to check the result.",
+          "url": "https://www.playlab.ai/project/cmveacw8o8jxjmt0wi6xzgqm4",
+          "cta": "Start the coach",
+          "external": true,
+          "thumb": {
+            "kind": "image",
+            "src": "img/ai-teaching-coach.webp",
+            "aria": "Start the AI Teaching Coach activity"
+          }
+        },
+        {
+          "title": "Equitable Teaching Audit",
+          "description": "A Gemini skill for reviewing your teaching for equity and redesigning activities, assignments, and course materials to reach every student. Invoke <code>@equitable-teaching-audit</code> in Gemini; it asks about your existing materials, students, pacing, LMS, AI access, and assessment plans, then offers concrete adjustments. The skill is derived from the <a href=\"https://notebook.google.com/notebook/228b11b4-f18c-4446-ab8a-a621c5566f3c\" target=\"_blank\" rel=\"noopener noreferrer\">Reimagining UDL Gemini Notebook</a>, and a <a href=\"https://share.gemini.google/CA0u9k8Jc2gQ\" target=\"_blank\" rel=\"noopener noreferrer\">sample chat transcript</a> shows it redesigning an asynchronous college success activity around access and learner context.",
+          "url": "https://gemini.google.com/customize/skills/d/1H73GPkyTDqZxSNNYRmIXvfYqILKkXbp2?usp=sharing",
+          "cta": "Open the Gemini skill",
+          "external": true,
+          "thumb": {
+            "kind": "image",
+            "src": "img/equitable-teaching-audit.webp",
+            "aria": "Open the Equitable Teaching Audit Gemini skill"
+          }
+        },
         {
           "title": "Faculty Teaching & Instructional Technology Resources",
           "description": "A Canvas course that works as a teaching handbook for HC faculty. Its modules cover Hillsborough College resources (instructor quick links, handouts, policies and templates, college data), what students need (student populations, student learning, motivation and engagement, mental health and well-being), teaching topics (new faculty, online teaching, syllabus, first day of class, first exam or assignment tips), technologies (Canvas and Canvas Studio, accessibility, open educational resources, artificial intelligence, effective videos), and discipline-specific resources for STEM, humanities, social sciences and professional disciplines. Further modules cover alternative assessment options and the Respondus LockDown Browser and Honorlock proctoring tools.",
@@ -207,6 +207,18 @@
             "kind": "image",
             "src": "img/online-teaching-checklist.webp",
             "aria": "Open the Online Teaching in Canvas Checklist"
+          }
+        },
+        {
+          "title": "Online Module Designer",
+          "description": "A custom Gemini Gem for designing online learning modules, from outcomes and activities to assessment.",
+          "url": "https://gemini.google.com/gem/1sPeVIqY5wtESVwGFn6kmgFNon0UXTV6S?usp=sharing",
+          "cta": "Open the Gem",
+          "external": true,
+          "thumb": {
+            "kind": "image",
+            "src": "img/online-module-designer.webp",
+            "aria": "Open the Online Module Designer Gem"
           }
         }
       ]
