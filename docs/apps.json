@@ -150,6 +150,18 @@
           }
         },
         {
+          "title": "Online Module Designer",
+          "description": "A Gemini skill that helps you design an online module with Backward Design and evidence-based practices, from learning objectives and aligned assessments to Canvas activities and quizzes. Invoke <code>@online-module-designer</code> in Gemini and share your module topic, syllabus, objectives, or source documents; the <a href=\"https://share.gemini.google/d63WM8Q4iQqm\" target=\"_blank\" rel=\"noopener noreferrer\">sample chat transcript</a> shows it planning a two-week time management module for an asynchronous college success course.",
+          "url": "https://gemini.google.com/customize/skills/d/1sPeVIqY5wtESVwGFn6kmgFNon0UXTV6S?usp=sharing",
+          "cta": "Open the Gemini skill",
+          "external": true,
+          "thumb": {
+            "kind": "image",
+            "src": "img/online-module-designer.webp",
+            "aria": "Open the Online Module Designer Gemini skill"
+          }
+        },
+        {
           "title": "Equitable Teaching Audit",
           "description": "A Gemini skill for reviewing your teaching for equity and redesigning activities, assignments, and course materials to reach every student. Invoke <code>@equitable-teaching-audit</code> in Gemini; it asks about your existing materials, students, pacing, LMS, AI access, and assessment plans, then offers concrete adjustments. The skill is derived from the <a href=\"https://notebook.google.com/notebook/228b11b4-f18c-4446-ab8a-a621c5566f3c\" target=\"_blank\" rel=\"noopener noreferrer\">Reimagining UDL Gemini Notebook</a>, and a <a href=\"https://share.gemini.google/CA0u9k8Jc2gQ\" target=\"_blank\" rel=\"noopener noreferrer\">sample chat transcript</a> shows it redesigning an asynchronous college success activity around access and learner context.",
           "url": "https://gemini.google.com/customize/skills/d/1H73GPkyTDqZxSNNYRmIXvfYqILKkXbp2?usp=sharing",
@@ -207,18 +219,6 @@
             "kind": "image",
             "src": "img/online-teaching-checklist.webp",
             "aria": "Open the Online Teaching in Canvas Checklist"
-          }
-        },
-        {
-          "title": "Online Module Designer",
-          "description": "A custom Gemini Gem for designing online learning modules, from outcomes and activities to assessment.",
-          "url": "https://gemini.google.com/gem/1sPeVIqY5wtESVwGFn6kmgFNon0UXTV6S?usp=sharing",
-          "cta": "Open the Gem",
-          "external": true,
-          "thumb": {
-            "kind": "image",
-            "src": "img/online-module-designer.webp",
-            "aria": "Open the Online Module Designer Gem"
           }
         }
       ]
